@@ -194,6 +194,17 @@ export interface AppUser {
   lastLoginAt?: any;
   notMediaWikiPageSlug?: string;
   notMediaWikiPageCreated?: boolean;
+  bemteviHandle?: string;
+  bio?: string;
+  location?: string;
+  website?: string;
+  coverImage?: string;
+  coverPreset?: string;
+  pinnedPostId?: string;
+  isPrivateAccount?: boolean;
+  dmPolicy?: 'everyone' | 'following' | 'nobody';
+  showOnlineStatus?: boolean;
+  bemteviSettings?: Record<string, any>;
 }
 
 // ============================================
@@ -1197,7 +1208,21 @@ export async function listAllUsersFromFirestore(): Promise<AppUser[]> {
     upSnap.forEach((docSnap) => {
       const d = docSnap.data();
       const targetUid = d.ownerUid || docSnap.id;
-      if (!userMap.has(targetUid)) {
+      const socialFields = {
+        bemteviHandle: d.bemteviHandle || undefined,
+        bio: d.bio || undefined,
+        location: d.location || undefined,
+        website: d.website || undefined,
+        coverImage: d.coverImage || undefined,
+        coverPreset: d.coverPreset || undefined,
+        pinnedPostId: d.pinnedPostId || undefined,
+        isPrivateAccount: typeof d.isPrivateAccount === "boolean" ? d.isPrivateAccount : undefined,
+        dmPolicy: d.dmPolicy || undefined,
+        showOnlineStatus: typeof d.showOnlineStatus === "boolean" ? d.showOnlineStatus : undefined,
+        bemteviSettings: d.bemteviSettings || undefined
+      };
+      const existing = userMap.get(targetUid);
+      if (!existing) {
         userMap.set(targetUid, {
           uid: targetUid,
           email: d.ownerEmail || "",
@@ -1211,7 +1236,15 @@ export async function listAllUsersFromFirestore(): Promise<AppUser[]> {
           firstLoginAt: d.firstLoginAt?.toDate ? d.firstLoginAt.toDate().toISOString() : d.firstLoginAt,
           lastLoginAt: d.updatedAt?.toDate ? d.updatedAt.toDate().toISOString() : d.updatedAt,
           notMediaWikiPageSlug: d.slug,
-          notMediaWikiPageCreated: true
+          notMediaWikiPageCreated: true,
+          ...socialFields
+        });
+      } else {
+        userMap.set(targetUid, {
+          ...existing,
+          name: d.displayName || d.ownerName || existing.name,
+          profilePictureUrl: d.avatarUrl || existing.profilePictureUrl,
+          ...Object.fromEntries(Object.entries(socialFields).filter(([, v]) => v !== undefined))
         });
       }
     });
@@ -1249,7 +1282,17 @@ export async function listAllUsersFromFirestore(): Promise<AppUser[]> {
         firstLoginAt: lp.firstLoginAt || lp.createdAt,
         lastLoginAt: lp.updatedAt,
         notMediaWikiPageSlug: lp.slug,
-        notMediaWikiPageCreated: true
+        notMediaWikiPageCreated: true,
+        bemteviHandle: lp.bemteviHandle,
+        bio: lp.bio,
+        location: lp.location,
+        website: lp.website,
+        coverImage: lp.coverImage,
+        coverPreset: lp.coverPreset,
+        pinnedPostId: lp.pinnedPostId,
+        isPrivateAccount: lp.isPrivateAccount,
+        dmPolicy: lp.dmPolicy,
+        showOnlineStatus: lp.showOnlineStatus
       });
     }
   }
@@ -2344,6 +2387,173 @@ export async function createBemteviMessageInDb(msgData: any): Promise<any> {
   const cached = readLocalJson<any[]>(BEMTEVI_MESSAGES_CACHE_KEY, []);
   writeLocalJson(BEMTEVI_MESSAGES_CACHE_KEY, [...cached, localMsg].slice(-200));
   return localMsg;
+}
+
+const getBemteviSettingsStorageKey = (uid: string) => `wzzm_bemtevi_settings_${uid || 'usr-guest'}`;
+const getBemteviProfileStorageKey = (uid: string) => `wzzm_bemtevi_profile_${uid || 'usr-guest'}`;
+
+export async function getBemteviUserSettingsFromDb(uid: string): Promise<{
+  settings: Record<string, any> | null;
+  profile: Record<string, any> | null;
+}> {
+  const localSettings = readLocalJson<Record<string, any> | null>(getBemteviSettingsStorageKey(uid), null);
+  const localProfile = readLocalJson<Record<string, any> | null>(getBemteviProfileStorageKey(uid), null);
+
+  if (!uid || uid === 'usr-guest' || uid.startsWith('guest_')) {
+    return { settings: localSettings, profile: localProfile };
+  }
+
+  try {
+    const upSnap = await getDoc(doc(db, "userpage", uid));
+    if (upSnap.exists()) {
+      const d = upSnap.data();
+      const cloudSettings = d.bemteviSettings || null;
+      const cloudProfile = {
+        ...(d.displayName || d.ownerName ? { name: d.displayName || d.ownerName } : {}),
+        ...(d.bemteviHandle ? { handle: d.bemteviHandle } : {}),
+        ...(typeof d.bio === "string" ? { bio: d.bio } : {}),
+        ...(typeof d.location === "string" ? { location: d.location } : {}),
+        ...(typeof d.website === "string" ? { website: d.website } : {}),
+        ...(typeof d.avatarUrl === "string" && d.avatarUrl ? { avatar: d.avatarUrl } : {}),
+        ...(typeof d.coverImage === "string" ? { coverImage: d.coverImage } : {}),
+        ...(typeof d.coverPreset === "string" ? { coverPreset: d.coverPreset } : {}),
+        ...(typeof d.pinnedPostId === "string" ? { pinnedPostId: d.pinnedPostId } : {})
+      };
+      if (cloudSettings) {
+        writeLocalJson(getBemteviSettingsStorageKey(uid), cloudSettings);
+      }
+      if (Object.keys(cloudProfile).length > 0) {
+        writeLocalJson(getBemteviProfileStorageKey(uid), { ...(localProfile || {}), ...cloudProfile });
+      }
+      return {
+        settings: cloudSettings || localSettings,
+        profile: { ...(localProfile || {}), ...cloudProfile }
+      };
+    }
+  } catch {
+    // Graceful local fallback
+  }
+
+  return { settings: localSettings, profile: localProfile };
+}
+
+export async function saveBemteviProfileAndSettingsInDb(
+  uid: string,
+  profilePatch?: Record<string, any> | null,
+  settingsPatch?: Record<string, any> | null
+): Promise<void> {
+  const authenticatedUid = requireAuthenticatedBemteviUser("salvar configurações no Bem-Te-Vi");
+  if (authenticatedUid !== uid) {
+    throw new Error("Você só pode alterar as configurações da sua própria conta.");
+  }
+
+  if (settingsPatch) {
+    writeLocalJson(getBemteviSettingsStorageKey(uid), settingsPatch);
+  }
+  if (profilePatch) {
+    const existingProfile = readLocalJson<Record<string, any>>(getBemteviProfileStorageKey(uid), {});
+    writeLocalJson(getBemteviProfileStorageKey(uid), { ...existingProfile, ...profilePatch });
+  }
+
+  const userpagePayload: Record<string, any> = {
+    updatedAt: serverTimestamp()
+  };
+
+  if (profilePatch) {
+    if (typeof profilePatch.name === "string" && profilePatch.name.trim()) {
+      userpagePayload.displayName = profilePatch.name.trim();
+      userpagePayload.ownerName = profilePatch.name.trim();
+    }
+    if (typeof profilePatch.handle === "string") {
+      userpagePayload.bemteviHandle = profilePatch.handle;
+    }
+    if (typeof profilePatch.bio === "string") {
+      userpagePayload.bio = profilePatch.bio;
+    }
+    if (typeof profilePatch.location === "string") {
+      userpagePayload.location = profilePatch.location;
+    }
+    if (typeof profilePatch.website === "string") {
+      userpagePayload.website = profilePatch.website;
+    }
+    if (typeof profilePatch.avatar === "string") {
+      userpagePayload.avatarUrl = profilePatch.avatar;
+    }
+    if (typeof profilePatch.coverImage === "string") {
+      userpagePayload.coverImage = profilePatch.coverImage;
+    }
+    if (typeof profilePatch.coverPreset === "string") {
+      userpagePayload.coverPreset = profilePatch.coverPreset;
+    }
+    if (profilePatch.pinnedPostId !== undefined) {
+      userpagePayload.pinnedPostId = profilePatch.pinnedPostId || "";
+    }
+  }
+
+  if (settingsPatch) {
+    userpagePayload.bemteviSettings = settingsPatch;
+    userpagePayload.isPrivateAccount = Boolean(settingsPatch.isPrivateAccount);
+    userpagePayload.dmPolicy = settingsPatch.dmPolicy || "everyone";
+    userpagePayload.showOnlineStatus = settingsPatch.showOnlineStatus !== false;
+  }
+
+  if (auth.currentUser && auth.currentUser.uid === uid) {
+    try {
+      await setDoc(doc(db, "userpage", uid), sanitizeFirestoreData(userpagePayload), { merge: true });
+    } catch {
+      // LocalStorage still persisted cleanly
+    }
+  }
+}
+
+export async function voteBemteviPollInDb(
+  postId: string,
+  optionId: string,
+  nextPoll: any
+): Promise<void> {
+  requireAuthenticatedBemteviUser("votar em enquetes no Bem-Te-Vi");
+  const cached = readLocalJson<any[]>(BEMTEVI_POSTS_CACHE_KEY, []);
+  writeLocalJson(
+    BEMTEVI_POSTS_CACHE_KEY,
+    cached.map((p) => (p.id === postId ? { ...p, poll: nextPoll } : p))
+  );
+
+  safeApiFetch(`/api/bemtevi/posts/${encodeURIComponent(postId)}/vote`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ optionId })
+  }).catch(() => {});
+}
+
+export async function toggleBemteviCommentLikeInDb(
+  postId: string,
+  commentId: string,
+  nextLikedBy: string[],
+  nextLikesCount: number
+): Promise<void> {
+  requireAuthenticatedBemteviUser("curtir comentários no Bem-Te-Vi");
+  const cached = readLocalJson<any[]>(getBemteviCommentsCacheKey(postId), []);
+  writeLocalJson(
+    getBemteviCommentsCacheKey(postId),
+    cached.map((c) => (c.id === commentId ? { ...c, likedBy: nextLikedBy, likesCount: nextLikesCount } : c))
+  );
+
+  if (auth.currentUser && !commentId.startsWith("local-")) {
+    try {
+      await updateDoc(doc(db, "bemtevi_comments", commentId), {
+        likedBy: nextLikedBy,
+        likesCount: nextLikesCount
+      });
+    } catch {
+      //
+    }
+  }
+
+  safeApiFetch(`/api/bemtevi/comments/${encodeURIComponent(commentId)}/like`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ postId })
+  }).catch(() => {});
 }
 
 // ============================================

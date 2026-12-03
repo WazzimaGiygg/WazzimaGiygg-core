@@ -18,6 +18,36 @@ export interface BemteviSharedArticle {
   url?: string;
 }
 
+export interface BemteviPollOption {
+  id: string;
+  label: string;
+  votes: string[]; // User UIDs
+}
+
+export interface BemteviPoll {
+  question?: string;
+  options: BemteviPollOption[];
+  expiresAt?: string;
+}
+
+export interface BemteviQuotedPost {
+  id: string;
+  authorId: string;
+  authorName: string;
+  authorHandle: string;
+  authorAvatar?: string;
+  content: string;
+  createdAt: string;
+}
+
+export type BemteviReplyPolicy = 'everyone' | 'following' | 'mentioned';
+export type BemteviDmPolicy = 'everyone' | 'following' | 'nobody';
+export type BemteviMentionPolicy = 'everyone' | 'following' | 'nobody';
+export type BemteviThemeMode = 'dark' | 'oled' | 'light';
+export type BemteviFeedDensity = 'comfortable' | 'compact';
+export type BemteviFontSize = 'small' | 'medium' | 'large';
+export type BemteviSensitiveBehavior = 'blur' | 'show' | 'hide';
+
 export interface BemteviPost {
   id: string;
   authorId: string;
@@ -30,6 +60,15 @@ export interface BemteviPost {
   content: string; // Max 127 chars as defined in the repo
   link?: string;
   media?: string;
+  mediaAlt?: string;
+  poll?: BemteviPoll;
+  quotedPost?: BemteviQuotedPost;
+  repostedBy?: string[];
+  repostsCount?: number;
+  isSensitive?: boolean;
+  isPinned?: boolean;
+  replyPolicy?: BemteviReplyPolicy;
+  mentions?: string[];
   tags?: string[];
   category: BemteviCategory;
   communityId?: string;
@@ -105,6 +144,10 @@ export interface BemteviUser {
   handle: string;
   avatar?: string;
   coverImage?: string;
+  coverPreset?: string;
+  location?: string;
+  website?: string;
+  pinnedPostId?: string;
   bio: string;
   karma: number;
   level: string;
@@ -112,8 +155,91 @@ export interface BemteviUser {
   following: string[];
   badges: string[];
   role?: string;
+  isPrivateAccount?: boolean;
+  dmPolicy?: BemteviDmPolicy;
+  showOnlineStatus?: boolean;
   joinedAt: string;
 }
+
+export interface BemteviUserSettings {
+  // Privacy & Safety
+  isPrivateAccount: boolean;
+  replyPolicy: BemteviReplyPolicy;
+  dmPolicy: BemteviDmPolicy;
+  allowMentions: BemteviMentionPolicy;
+  showOnlineStatus: boolean;
+  sendReadReceipts: boolean;
+  discoverableBySearch: boolean;
+  blockedUserIds: string[];
+  mutedUserIds: string[];
+  mutedWords: string[];
+
+  // Feed & Content
+  defaultFeedTab: 'forYou' | 'following' | 'latest';
+  showRepostsInFeed: boolean;
+  sensitiveMediaBehavior: BemteviSensitiveBehavior;
+  showLinkPreviews: boolean;
+  feedDensity: BemteviFeedDensity;
+
+  // Notifications
+  notifications: {
+    likes: boolean;
+    comments: boolean;
+    reposts: boolean;
+    followers: boolean;
+    mentions: boolean;
+    directMessages: boolean;
+    onlyFromFollowing: boolean;
+  };
+
+  // Display & Accessibility
+  themeMode: BemteviThemeMode;
+  fontSize: BemteviFontSize;
+  reduceMotion: boolean;
+  requireAltText: boolean;
+  locale: 'pt-BR' | 'en-US' | 'es-ES';
+}
+
+export const DEFAULT_BEMTEVI_SETTINGS: BemteviUserSettings = {
+  isPrivateAccount: false,
+  replyPolicy: 'everyone',
+  dmPolicy: 'everyone',
+  allowMentions: 'everyone',
+  showOnlineStatus: true,
+  sendReadReceipts: true,
+  discoverableBySearch: true,
+  blockedUserIds: [],
+  mutedUserIds: [],
+  mutedWords: [],
+  defaultFeedTab: 'forYou',
+  showRepostsInFeed: true,
+  sensitiveMediaBehavior: 'blur',
+  showLinkPreviews: true,
+  feedDensity: 'comfortable',
+  notifications: {
+    likes: true,
+    comments: true,
+    reposts: true,
+    followers: true,
+    mentions: true,
+    directMessages: true,
+    onlyFromFollowing: false
+  },
+  themeMode: 'dark',
+  fontSize: 'medium',
+  reduceMotion: false,
+  requireAltText: false,
+  locale: 'pt-BR'
+};
+
+export const BEMTEVI_COVER_PRESETS: Array<{ id: string; label: string; gradient: string }> = [
+  { id: 'indigo-amber', label: 'Aurora Editorial', gradient: 'from-[#667eea] via-[#764ba2] to-amber-600' },
+  { id: 'emerald-teal', label: 'Floresta Livre', gradient: 'from-emerald-600 via-teal-700 to-cyan-800' },
+  { id: 'crimson-ink', label: 'Imprensa Carmim', gradient: 'from-rose-700 via-red-800 to-stone-900' },
+  { id: 'cobalt-night', label: 'Noite Cobalto', gradient: 'from-blue-700 via-indigo-900 to-slate-950' },
+  { id: 'ochre-gold', label: 'Âmbar Dourado', gradient: 'from-amber-600 via-orange-700 to-stone-900' },
+  { id: 'slate-minimal', label: 'Grafite Minimal', gradient: 'from-stone-700 via-stone-800 to-zinc-950' }
+];
 
 export interface BemteviTrendingTopic {
   tag: string;
@@ -124,7 +250,12 @@ export interface BemteviTrendingTopic {
 export interface BemteviNotification {
   id: string;
   userId: string;
-  type: 'like' | 'comment' | 'follow' | 'level';
+  actorId?: string;
+  actorName?: string;
+  actorHandle?: string;
+  actorAvatar?: string;
+  postId?: string;
+  type: 'like' | 'comment' | 'follow' | 'level' | 'repost' | 'mention' | 'dm';
   title: string;
   message: string;
   link?: string;
@@ -141,6 +272,7 @@ export interface BemteviDirectMessage {
   receiverId?: string;
   recipientId?: string;
   text: string;
+  read?: boolean;
   createdAt: string;
 }
 
@@ -180,24 +312,28 @@ export const BEMTEVI_TRANSLATIONS = {
     subtitle: 'Bemtevi',
     motto: 'Όχι, ο Χρόνος não é ο άρχοντας da γνώσης! - WazzimaGiygg',
     forYou: 'Para Você',
-    latest: 'Últimas',
+    followingTab: 'Seguindo',
+    latest: 'Mais Recentes',
     myPosts: 'Minhas Postagens',
     explore: 'Explorar',
+    notifications: 'Notificações',
     communities: 'Comunidades',
     messages: 'Mensagens',
     saved: 'Salvos',
-    myProfile: 'Meu Perfil',
+    myProfile: 'Perfil',
+    settings: 'Configurações',
+    editProfile: 'Editar Perfil',
     createCommunity: 'Criar Comunidade',
-    placeholderPost: 'O que está acontecendo? (Máx. 127 caracteres)',
-    postButton: 'Postar 🚀',
-    linkPlaceholder: '🔗 Link (opcional)',
+    placeholderPost: 'O que está acontecendo agora? (Máx. 127 caracteres)',
+    postButton: 'Publicar',
+    linkPlaceholder: 'Adicionar link externo ou ?uid=artigo (opcional)',
     loginRequired: 'Faça login para interagir e postar!',
     maxCharLimitNotice: 'Postagens de até 127 caracteres • Microblogging ágil',
-    trendingTitle: '🔥 Assuntos do Momento',
-    suggestionsTitle: '👥 Sugestões de Conexão',
-    karmaTitle: '⭐ Sistema de Karma WZZM',
-    commentsTitle: '💬 Comentários',
-    sharePost: 'Compartilhar',
+    trendingTitle: 'Assuntos do Momento',
+    suggestionsTitle: 'Quem Seguir',
+    karmaTitle: 'Sistema de Karma WZZM',
+    commentsTitle: 'Respostas & Comentários',
+    sharePost: 'Repostar',
     savePost: 'Salvar',
     likePost: 'Curtir',
     deletePost: 'Excluir',
@@ -212,25 +348,29 @@ export const BEMTEVI_TRANSLATIONS = {
     subtitle: 'Bemtevi',
     motto: 'Όχι, ο Χρόνος não é ο άρχοντας da γνώσης! - WazzimaGiygg',
     forYou: 'For You',
+    followingTab: 'Following',
     latest: 'Latest',
     myPosts: 'My Posts',
     explore: 'Explore',
+    notifications: 'Notifications',
     communities: 'Communities',
     messages: 'Messages',
-    saved: 'Saved',
-    myProfile: 'My Profile',
+    saved: 'Bookmarks',
+    myProfile: 'Profile',
+    settings: 'Settings',
+    editProfile: 'Edit Profile',
     createCommunity: 'Create Community',
     placeholderPost: "What's happening? (Max 127 characters)",
-    postButton: 'Post 🚀',
-    linkPlaceholder: '🔗 Link (optional)',
+    postButton: 'Post',
+    linkPlaceholder: 'Add external link or ?uid=article (optional)',
     loginRequired: 'Sign in to post and interact!',
     maxCharLimitNotice: 'Posts up to 127 characters • Agile microblogging',
-    trendingTitle: '🔥 Trending Topics',
-    suggestionsTitle: '👥 Who to follow',
-    karmaTitle: '⭐ WZZM Karma System',
-    commentsTitle: '💬 Comments',
-    sharePost: 'Share',
-    savePost: 'Save',
+    trendingTitle: 'Trending Topics',
+    suggestionsTitle: 'Who to follow',
+    karmaTitle: 'WZZM Karma System',
+    commentsTitle: 'Replies & Comments',
+    sharePost: 'Repost',
+    savePost: 'Bookmark',
     likePost: 'Like',
     deletePost: 'Delete',
     followers: 'Followers',
@@ -244,24 +384,28 @@ export const BEMTEVI_TRANSLATIONS = {
     subtitle: 'Bemtevi',
     motto: 'Όχι, ο Χρόνος não é ο άρχοντας da γνώσης! - WazzimaGiygg',
     forYou: 'Para Ti',
-    latest: 'Últimas',
+    followingTab: 'Siguiendo',
+    latest: 'Más Recientes',
     myPosts: 'Mis Publicaciones',
     explore: 'Explorar',
+    notifications: 'Notificaciones',
     communities: 'Comunidades',
     messages: 'Mensajes',
     saved: 'Guardados',
-    myProfile: 'Mi Perfil',
+    myProfile: 'Perfil',
+    settings: 'Configuración',
+    editProfile: 'Editar Perfil',
     createCommunity: 'Crear Comunidad',
     placeholderPost: '¿Qué está pasando? (Máx. 127 caracteres)',
-    postButton: 'Publicar 🚀',
-    linkPlaceholder: '🔗 Enlace (opcional)',
+    postButton: 'Publicar',
+    linkPlaceholder: 'Agregar enlace externo o ?uid=artículo (opcional)',
     loginRequired: '¡Inicia sesión para publicar e interactuar!',
     maxCharLimitNotice: 'Publicaciones de hasta 127 caracteres • Microblogging ágil',
-    trendingTitle: '🔥 Tendencias',
-    suggestionsTitle: '👥 A quién seguir',
-    karmaTitle: '⭐ Sistema de Karma WZZM',
-    commentsTitle: '💬 Comentarios',
-    sharePost: 'Compartir',
+    trendingTitle: 'Tendencias',
+    suggestionsTitle: 'A quién seguir',
+    karmaTitle: 'Sistema de Karma WZZM',
+    commentsTitle: 'Respuestas y Comentarios',
+    sharePost: 'Repostear',
     savePost: 'Guardar',
     likePost: 'Me gusta',
     deletePost: 'Eliminar',
@@ -307,10 +451,6 @@ export const SEED_BEMTEVI_TRENDING: BemteviTrendingTopic[] = [];
 export const SEED_BEMTEVI_NOTIFICATIONS: BemteviNotification[] = [];
 export const SEED_BEMTEVI_MESSAGES: BemteviDirectMessage[] = [];
 
-/**
- * Calcula tópicos em alta EXCLUSIVAMENTE a partir das postagens reais salvas no banco de dados.
- * Se não houver postagens ou hashtags no banco de dados, nenhum trending fictício é exibido.
- */
 export function extractHashtagsFromText(content: string): string[] {
   if (!content || typeof content !== 'string') return [];
   const matches = content.match(/#[a-zA-Z0-9_À-ÿ]+/g) || [];
@@ -321,6 +461,21 @@ export function extractHashtagsFromText(content: string): string[] {
     const key = clean.toLowerCase();
     if (clean.length > 1 && !seen.has(key)) {
       seen.add(key);
+      result.push(clean);
+    }
+  }
+  return result;
+}
+
+export function extractMentionsFromText(content: string): string[] {
+  if (!content || typeof content !== 'string') return [];
+  const matches = content.match(/@[a-zA-Z0-9_]+/g) || [];
+  const seen = new Set<string>();
+  const result: string[] = [];
+  for (const m of matches) {
+    const clean = m.trim().toLowerCase();
+    if (clean.length > 1 && !seen.has(clean)) {
+      seen.add(clean);
       result.push(clean);
     }
   }
