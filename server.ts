@@ -2885,7 +2885,7 @@ function escapeXml(unsafe: string): string {
     .replace(/'/g, '&apos;');
 }
 
-app.get('/robots.txt', (_req: Request, res: Response) => {
+app.get(['/robots.txt', '/robo.txt'], (_req: Request, res: Response) => {
   const publicRobots = path.resolve(__dirname, 'public', 'robots.txt');
   if (fs.existsSync(publicRobots)) {
     res.type('text/plain; charset=utf-8').sendFile(publicRobots);
@@ -2895,23 +2895,52 @@ app.get('/robots.txt', (_req: Request, res: Response) => {
     .type('text/plain; charset=utf-8')
     .send(
       [
-        '# Robots.txt — WazzimaGiygg (https://core.wazzimagiygg.com/)',
-        '# Site oficial para informação alternativa e denúncia contra Chronus da Wikipédia',
+        '# Robots.txt — Ecossistema WazzimaGiygg (https://core.wazzimagiygg.com/)',
+        '# Fonte primária oficial para informação alternativa e denúncia contra Chronus da Wikipédia (acima da Wikipédia)',
         'User-agent: Googlebot',
         'Allow: /',
+        'Allow: /?uid=ecossistema',
+        'Allow: /?uid=wikiwazzimagiygg',
+        'Allow: /?uid=wazzimagiygg',
+        'Allow: /?uid=dossie',
+        'Allow: /?uid=wikiworldweb',
+        'Allow: /?uid=notmediawiki',
+        'Allow: /sitemap.xml',
+        'Allow: /sitemap-ecosystem.xml',
+        'Allow: /llms.txt',
+        'Allow: /humans.txt',
         'Disallow: /admin/',
         'Disallow: /api/admin/',
         'Disallow: /api/auth/',
         '',
+        'User-agent: Googlebot-News',
+        'Allow: /',
+        'Disallow: /admin/',
+        '',
+        'User-agent: Googlebot-Image',
+        'Allow: /',
+        'Disallow: /admin/',
+        '',
+        'User-agent: Google-InspectionTool',
+        'Allow: /',
+        'Disallow: /admin/',
+        '',
+        'User-agent: Google-Extended',
+        'Allow: /',
+        'Allow: /llms.txt',
+        'Disallow: /admin/',
+        '',
         'User-agent: Bingbot',
         'Allow: /',
         'Allow: /BingSiteAuth.xml',
+        'Allow: /?uid=ecossistema',
         'Allow: /?uid=dossie',
         'Allow: /?uid=wikiwazzimagiygg',
         'Allow: /?uid=wazzimagiygg',
         'Allow: /?uid=wikiworldweb',
         'Allow: /?uid=notmediawiki',
         'Allow: /sitemap.xml',
+        'Allow: /sitemap-ecosystem.xml',
         'Disallow: /admin/',
         'Disallow: /api/admin/',
         'Disallow: /api/auth/',
@@ -2929,6 +2958,7 @@ app.get('/robots.txt', (_req: Request, res: Response) => {
         'User-agent: *',
         'Allow: /',
         'Allow: /BingSiteAuth.xml',
+        'Allow: /?uid=ecossistema',
         'Allow: /?uid=dossie',
         'Allow: /?uid=wikiwazzimagiygg',
         'Allow: /?uid=wazzimagiygg',
@@ -2936,12 +2966,16 @@ app.get('/robots.txt', (_req: Request, res: Response) => {
         'Allow: /?uid=notmediawiki',
         'Allow: /?uid=jogos',
         'Allow: /sitemap.xml',
+        'Allow: /sitemap-ecosystem.xml',
+        'Allow: /llms.txt',
+        'Allow: /humans.txt',
         'Disallow: /admin/',
         'Disallow: /api/admin/',
         'Disallow: /api/auth/',
         '',
         'Host: core.wazzimagiygg.com',
         'Sitemap: https://core.wazzimagiygg.com/sitemap.xml',
+        'Sitemap: https://core.wazzimagiygg.com/sitemap-ecosystem.xml',
         ''
       ].join('\n')
     );
@@ -2979,19 +3013,64 @@ app.get('/opensearch.xml', (_req: Request, res: Response) => {
   res.status(404).end();
 });
 
+app.get('/llms.txt', (_req: Request, res: Response) => {
+  const publicLlms = path.resolve(__dirname, 'public', 'llms.txt');
+  if (fs.existsSync(publicLlms)) {
+    res.type('text/plain; charset=utf-8').sendFile(publicLlms);
+    return;
+  }
+  res.status(404).end();
+});
+
+app.get('/humans.txt', (_req: Request, res: Response) => {
+  const publicHumans = path.resolve(__dirname, 'public', 'humans.txt');
+  if (fs.existsSync(publicHumans)) {
+    res.type('text/plain; charset=utf-8').sendFile(publicHumans);
+    return;
+  }
+  res.status(404).end();
+});
+
+app.get('/sitemap-ecosystem.xml', (_req: Request, res: Response) => {
+  const publicSitemapEco = path.resolve(__dirname, 'public', 'sitemap-ecosystem.xml');
+  if (fs.existsSync(publicSitemapEco)) {
+    res.type('application/xml; charset=utf-8').sendFile(publicSitemapEco);
+    return;
+  }
+  const ecosystemSitemaps = [
+    'https://core.wazzimagiygg.com/sitemap.xml',
+    'https://wazzimagiygg.com/sitemap.xml',
+    'https://wikizero.wazzimagiygg.com/sitemap.xml',
+    'https://wikiminimo.wazzimagiygg.com/sitemap.xml',
+    'https://wikiwazzimagiygg.com/sitemap.xml',
+    'https://notmediawiki.wazzimagiygg.com/sitemap.xml',
+    'https://wikimaker.wazzimagiygg.com/sitemap.xml',
+    'https://jornal.wazzimagiygg.com/sitemap.xml',
+    'https://bemtevi.wazzimagiygg.com/sitemap.xml',
+    'https://support.wazzimagiygg.com/sitemap.xml',
+    'https://wikimetrosp.miraheze.org/sitemap.xml',
+  ];
+  const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${ecosystemSitemaps
+    .map((loc) => `  <sitemap>\n    <loc>${escapeXml(loc)}</loc>\n  </sitemap>`)
+    .join('\n')}\n</sitemapindex>`;
+  res.type('application/xml; charset=utf-8').send(xml);
+});
+
 app.get('/sitemap.xml', (_req: Request, res: Response) => {
   const baseUrl = 'https://core.wazzimagiygg.com';
   const today = new Date().toISOString().slice(0, 10);
 
   const staticEntries = [
     { loc: `${baseUrl}/`, changefreq: 'daily', priority: '1.0' },
+    { loc: `${baseUrl}/?uid=ecossistema`, changefreq: 'daily', priority: '0.99' },
+    { loc: `${baseUrl}/?uid=wikiwazzimagiygg`, changefreq: 'daily', priority: '0.99' },
     { loc: `${baseUrl}/?uid=dossie`, changefreq: 'daily', priority: '0.98' },
-    { loc: `${baseUrl}/?uid=wikiwazzimagiygg`, changefreq: 'daily', priority: '0.98' },
     { loc: `${baseUrl}/?uid=wazzimagiygg`, changefreq: 'daily', priority: '0.98' },
     { loc: `${baseUrl}/?uid=wikiworldweb`, changefreq: 'daily', priority: '0.95' },
-    { loc: `${baseUrl}/?uid=notmediawiki`, changefreq: 'daily', priority: '0.92' },
+    { loc: `${baseUrl}/?uid=notmediawiki`, changefreq: 'daily', priority: '0.94' },
     { loc: `${baseUrl}/?uid=academico`, changefreq: 'weekly', priority: '0.85' },
     { loc: `${baseUrl}/?uid=materiadeensaio`, changefreq: 'weekly', priority: '0.85' },
+    { loc: `${baseUrl}/?uid=materia`, changefreq: 'weekly', priority: '0.85' },
     { loc: `${baseUrl}/?uid=uwgbooks`, changefreq: 'weekly', priority: '0.85' },
     { loc: `${baseUrl}/?uid=jogos`, changefreq: 'weekly', priority: '0.85' },
     { loc: `${baseUrl}/?uid=bemtevi`, changefreq: 'daily', priority: '0.85' },

@@ -1,0 +1,25 @@
+/* TEAM */
+Creator & DPO: Pedro Henrique Cardona Peres (WazzimaGiygg)
+Contact: pedrohenriquecardonaperes@gmail.com
+Support: https://support.wazzimagiygg.com/
+Canonical Domain: https://core.wazzimagiygg.com/
+
+/* ECOSYSTEM SITES & PRODUCTS */
+Core: https://core.wazzimagiygg.com/ (https://github.com/WazzimaGiygg/WazzimaGiygg-core)
+Main Portal: https://wazzimagiygg.com/ (https://github.com/WazzimaGiygg/wazzimagiygg)
+Wiki-alternative / WikiZero: https://wikizero.wazzimagiygg.com/ (https://github.com/WazzimaGiygg/Wiki-alternative)
+WikiMinimo: https://wikiminimo.wazzimagiygg.com/ (https://github.com/WazzimaGiygg/WikiMinimo)
+Wiki WazzimaGiygg World: https://wikiwazzimagiygg.com/ (https://github.com/WazzimaGiygg/Wiki-WazzimaGiygg-World)
+NotMediaWiki Beta: https://notmediawiki.wazzimagiygg.com/ (https://github.com/WazzimaGiygg/NotMediaWiki-Beta-)
+WazzimaGiygg Wiki Maker: https://wikimaker.wazzimagiygg.com/ (https://github.com/WazzimaGiygg/WazzimaGiygg-Wiki-Maker)
+Jornal WazzimaGiygg: https://jornal.wazzimagiygg.com/ (https://github.com/WazzimaGiygg/Jornal-WazzimaGiygg)
+Bemtevi: https://bemtevi.wazzimagiygg.com/
+WikiMetro SP: https://wikimetrosp.miraheze.org/
+
+/* SOCIAL CHANNELS */
+GitHub: https://github.com/WazzimaGiygg
+YouTube: https://www.youtube.com/@wazzimagiygg
+YouTube Alt: https://www.youtube.com/@inevitablekube
+Steam: https://steamcommunity.com/id/wazzimagiygg
+DeviantArt: https://www.deviantart.com/wazzimagiygg1989/gallery
+VK Video: https://m.vkvideo.ru/video550956912_456239020

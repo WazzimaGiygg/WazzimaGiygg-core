@@ -9,16 +9,23 @@
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://core.wazzimagiygg.com/?uid=dossie</loc>
-    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://core.wazzimagiygg.com/?uid=dossie" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://core.wazzimagiygg.com/?uid=dossie" />
+    <loc>https://core.wazzimagiygg.com/?uid=ecossistema</loc>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://core.wazzimagiygg.com/?uid=ecossistema" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://core.wazzimagiygg.com/?uid=ecossistema" />
     <changefreq>daily</changefreq>
-    <priority>0.98</priority>
+    <priority>0.99</priority>
   </url>
   <url>
     <loc>https://core.wazzimagiygg.com/?uid=wikiwazzimagiygg</loc>
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://core.wazzimagiygg.com/?uid=wikiwazzimagiygg" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://core.wazzimagiygg.com/?uid=wikiwazzimagiygg" />
+    <changefreq>daily</changefreq>
+    <priority>0.99</priority>
+  </url>
+  <url>
+    <loc>https://core.wazzimagiygg.com/?uid=dossie</loc>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://core.wazzimagiygg.com/?uid=dossie" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://core.wazzimagiygg.com/?uid=dossie" />
     <changefreq>daily</changefreq>
     <priority>0.98</priority>
   </url>
@@ -37,7 +44,7 @@
   <url>
     <loc>https://core.wazzimagiygg.com/?uid=notmediawiki</loc>
     <changefreq>daily</changefreq>
-    <priority>0.92</priority>
+    <priority>0.94</priority>
   </url>
   <url>
     <loc>https://core.wazzimagiygg.com/?uid=academico</loc>
@@ -46,6 +53,11 @@
   </url>
   <url>
     <loc>https://core.wazzimagiygg.com/?uid=materiadeensaio</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://core.wazzimagiygg.com/?uid=materia</loc>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>

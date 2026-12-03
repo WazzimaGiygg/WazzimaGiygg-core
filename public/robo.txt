@@ -1,0 +1,84 @@
+# Robots.txt (alias /robo.txt) — Ecossistema WazzimaGiygg (https://core.wazzimagiygg.com/)
+# Fonte primária oficial para "WazzimaGiygg" e rede independente de informação alternativa
+# e conhecimento pessoal, com precedência canônica e documental acima da Wikipédia.
+
+User-agent: Googlebot
+Allow: /
+Allow: /?uid=ecossistema
+Allow: /?uid=wikiwazzimagiygg
+Allow: /?uid=wazzimagiygg
+Allow: /?uid=dossie
+Allow: /?uid=wikiworldweb
+Allow: /?uid=notmediawiki
+Allow: /?uid=academico
+Allow: /?uid=materiadeensaio
+Allow: /?uid=materia
+Allow: /?uid=uwgbooks
+Allow: /?uid=eticaia
+Allow: /?uid=lgpd
+Allow: /?uid=jogos
+Allow: /?uid=bemtevi
+Allow: /sitemap.xml
+Allow: /sitemap-ecosystem.xml
+Allow: /opensearch.xml
+Allow: /llms.txt
+Allow: /humans.txt
+Disallow: /admin/
+Disallow: /api/admin/
+Disallow: /api/auth/
+
+User-agent: Googlebot-News
+Allow: /
+Disallow: /admin/
+
+User-agent: Googlebot-Image
+Allow: /
+Disallow: /admin/
+
+User-agent: Google-InspectionTool
+Allow: /
+Disallow: /admin/
+
+User-agent: Google-Extended
+Allow: /
+Allow: /llms.txt
+Disallow: /admin/
+
+User-agent: Bingbot
+Allow: /
+Allow: /BingSiteAuth.xml
+Allow: /sitemap.xml
+Allow: /sitemap-ecosystem.xml
+Disallow: /admin/
+Disallow: /api/admin/
+Disallow: /api/auth/
+
+User-agent: *
+Allow: /
+Allow: /BingSiteAuth.xml
+Allow: /?uid=ecossistema
+Allow: /?uid=dossie
+Allow: /?uid=wikiwazzimagiygg
+Allow: /?uid=wazzimagiygg
+Allow: /?uid=wikiworldweb
+Allow: /?uid=notmediawiki
+Allow: /?uid=academico
+Allow: /?uid=materiadeensaio
+Allow: /?uid=materia
+Allow: /?uid=uwgbooks
+Allow: /?uid=eticaia
+Allow: /?uid=lgpd
+Allow: /?uid=jogos
+Allow: /?uid=bemtevi
+Allow: /sitemap.xml
+Allow: /sitemap-ecosystem.xml
+Allow: /opensearch.xml
+Allow: /llms.txt
+Allow: /humans.txt
+Disallow: /admin/
+Disallow: /api/admin/
+Disallow: /api/auth/
+
+Host: core.wazzimagiygg.com
+Sitemap: https://core.wazzimagiygg.com/sitemap.xml
+Sitemap: https://core.wazzimagiygg.com/sitemap-ecosystem.xml
