@@ -50,7 +50,8 @@ import {
   Tag,
   UserCheck,
   BellRing,
-  Gamepad2
+  Gamepad2,
+  Layers
 } from "lucide-react";
 import jsPDF from "jspdf";
 
@@ -152,6 +153,7 @@ import { OfflineIndicator } from "./components/OfflineIndicator";
 import { MobileAppBottomNav } from "./components/MobileAppBottomNav";
 import { loadOfflineArticlesSnapshot, saveOfflineArticlesSnapshot } from "./hooks/useOnlineStatus";
 import OnlineGamesView from "./components/games/OnlineGamesView";
+import WazzimaGiyggEcosystemView from "./components/WazzimaGiyggEcosystemView";
 
 export default function App() {
   // Persistent Theme State (Light / Dark)
@@ -1838,6 +1840,7 @@ export default function App() {
           <div className="flex items-center gap-1 sm:gap-2">
             {[
               { id: "wikiworldweb", label: "WikiWorldWeb", icon: Globe },
+              { id: "wikiwazzimagiygg", label: "Ecossistema WazzimaGiygg", icon: Layers },
               { id: "materiadeensaio", label: "Matéria de Ensaio", icon: FileText },
               { id: "academico", label: "Acadêmico", icon: GraduationCap },
               { id: "materia", label: "Matérias Didáticas", icon: BookOpen },
@@ -2770,6 +2773,14 @@ export default function App() {
 
         {/* VIEW 10: JOGOS ONLINE */}
         {currentTab === "jogos" && <OnlineGamesView />}
+
+        {/* VIEW 11: ABA DO ECOSSISTEMA WAZZIMAGIYGG */}
+        {currentTab === "wikiwazzimagiygg" && (
+          <WazzimaGiyggEcosystemView
+            onNavigateTab={(tab) => switchTab(tab)}
+            showToast={showToast}
+          />
+        )}
       </main>
 
       {/* ============================================ */}
@@ -3455,6 +3466,10 @@ export default function App() {
           <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 mb-8 text-[11px] font-bold uppercase text-stone-300">
             <button onClick={() => switchTab("wikiworldweb")} className="hover:text-amber-400">
               Notícias
+            </button>
+            <span className="text-stone-700">•</span>
+            <button onClick={() => switchTab("wikiwazzimagiygg")} className="hover:text-amber-400 cursor-pointer">
+              Ecossistema WazzimaGiygg
             </button>
             <span className="text-stone-700">•</span>
             <button onClick={() => switchTab("academico")} className="hover:text-amber-400">

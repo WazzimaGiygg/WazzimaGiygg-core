@@ -25,6 +25,7 @@ import { updateSEO } from '../utils/seoManager';
 import { formatExternalUrl } from '../utils/linkUtils';
 import { IrregularidadesDossierModal, DossierDocType } from './IrregularidadesDossierModal';
 import { WazzimaGiyggTimeline } from './WazzimaGiyggTimeline';
+import WazzimaGiyggEcosystemView from '../../components/WazzimaGiyggEcosystemView';
 
 interface WazzimaGiyggProfileViewProps {
   onNavigate: (view: ViewMode) => void;
@@ -258,6 +259,20 @@ export const WazzimaGiyggProfileView: React.FC<WazzimaGiyggProfileViewProps> = (
         <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400">
           Projetos concebidos, mantidos e disponibilizados abertamente para democratizar o acesso à informação e garantir privacidade digital.
         </p>
+
+        {/* Lista Customizada Completa: Produtos, Repositórios, Sites, Outros Sites & Redes Sociais */}
+        <div className="pt-2">
+          <WazzimaGiyggEcosystemView
+            embedded
+            onNavigateTab={(tab) => {
+              if (tab === 'notmediawiki' || tab === 'wikiworldweb') {
+                onNavigate('hub');
+              } else if (tab === 'tickets') {
+                onNavigate('contact-admin');
+              }
+            }}
+          />
+        </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
           {/* Project 1: WikiWorldWeb */}

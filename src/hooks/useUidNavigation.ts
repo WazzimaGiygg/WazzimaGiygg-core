@@ -9,7 +9,7 @@
 import { useState, useEffect, useCallback, useRef } from 'react';
 
 export const PORTAL_TAB_METADATA = [
-  { id: 'wikiwazzimagiygg', label: 'WikiWazzimaGiygg (Wiki Zero)', description: 'Plataforma Enciclopédica WikiWazzimaGiygg & Acervo Global' },
+  { id: 'wikiwazzimagiygg', label: 'Ecossistema WazzimaGiygg', description: 'Produtos, Repositórios, Sites Oficiais, Projetos e Redes Sociais WazzimaGiygg' },
   { id: 'wikiworldweb', label: 'WikiWorldWeb', description: 'Edição Geral: Notícias & Sociedade' },
   { id: 'materiadeensaio', label: 'Matéria de Ensaio', description: 'Matérias de Ensaio & Opinião' },
   { id: 'academico', label: 'Acadêmico', description: 'Metodologia e Pesquisa Acadêmica' },
@@ -35,6 +35,11 @@ export function parseTabFromUid(uid: string | null | undefined): PortalTabId | n
   const stripped = clean.startsWith('tab_') ? clean.substring(4) : clean;
   if (
     stripped === 'wikiwazzimagiygg' ||
+    stripped === 'ecossistema' ||
+    stripped === 'ecossistema-wazzimagiygg' ||
+    stripped === 'ecossistemawazzimagiygg' ||
+    stripped === 'wazzimagiygg' ||
+    stripped === 'projetos' ||
     stripped === 'wikizero' ||
     stripped === 'wiki-zero' ||
     stripped === 'wikibeta' ||
