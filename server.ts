@@ -2256,26 +2256,7 @@ app.get('/api/bemtevi/posts', (req: Request, res: Response) => {
 // 2. Create Post (strictly authenticated, max 127 chars)
 app.post('/api/bemtevi/posts', requireAuth, (req: Request, res: Response) => {
   const authUser = (req as AuthenticatedRequest).authUser!;
-  const {
-    id,
-    content,
-    authorName,
-    authorHandle,
-    authorAvatar,
-    link,
-    media,
-    mediaAlt,
-    poll,
-    quotedPost,
-    isSensitive,
-    replyPolicy,
-    mentions,
-    category,
-    communityId,
-    communityName,
-    sharedArticle,
-    tags
-  } = req.body || {};
+  const { id, content, authorName, authorHandle, authorAvatar, link, category, communityId, communityName, sharedArticle, tags } = req.body || {};
 
   if (!content || typeof content !== 'string' || !content.trim()) {
     res.status(400).json({ error: 'Conteúdo da postagem é obrigatório.' });
@@ -2292,13 +2273,6 @@ app.post('/api/bemtevi/posts', requireAuth, (req: Request, res: Response) => {
     res.status(400).json({ error: 'URL do link inválida (permitido apenas http/https).' });
     return;
   }
-
-  const safeMedia =
-    typeof media === 'string' &&
-    (isSafeHttpUrl(media) || /^data:image\/(png|jpeg|jpg|webp|gif);base64,/i.test(media.trim())) &&
-    media.length <= 280000
-      ? media.trim()
-      : undefined;
 
   const mergedTags = Array.from(
     new Set([
@@ -2318,13 +2292,6 @@ app.post('/api/bemtevi/posts', requireAuth, (req: Request, res: Response) => {
     authorKarma: 10,
     content: trimmedContent,
     ...(link ? { link: String(link).trim() } : {}),
-    ...(safeMedia ? { media: safeMedia } : {}),
-    ...(mediaAlt ? { mediaAlt: clampString(mediaAlt, 160) } : {}),
-    ...(poll && Array.isArray(poll.options) ? { poll } : {}),
-    ...(quotedPost && typeof quotedPost === 'object' ? { quotedPost } : {}),
-    ...(isSensitive ? { isSensitive: true } : {}),
-    ...(replyPolicy ? { replyPolicy } : {}),
-    ...(Array.isArray(mentions) ? { mentions: mentions.slice(0, 10) } : {}),
     tags: mergedTags,
     category: normalizeBemteviCategory(category),
     ...(communityId ? { communityId: clampString(communityId, 100) } : {}),
@@ -2447,46 +2414,6 @@ app.post('/api/bemtevi/posts/:id/like', requireAuth, (req: Request, res: Respons
   }
 
   res.json({ success: true, isLiked: !isLiked, likesCount: post.likesCount });
-});
-
-// 4b. Vote in Poll (authenticated user UID)
-app.post('/api/bemtevi/posts/:id/vote', requireAuth, (req: Request, res: Response) => {
-  const authUser = (req as AuthenticatedRequest).authUser!;
-  const { id } = req.params;
-  const { optionId } = req.body || {};
-  const post = BEMTEVI_STORE.posts.find((p) => p.id === id);
-
-  if (!post || !post.poll || !Array.isArray(post.poll.options)) {
-    res.status(404).json({ error: 'Enquete não encontrada.' });
-    return;
-  }
-
-  post.poll.options = post.poll.options.map((opt) => {
-    const cleanVotes = (opt.votes || []).filter((uid) => uid !== authUser.uid);
-    if (opt.id === optionId) {
-      cleanVotes.push(authUser.uid);
-    }
-    return { ...opt, votes: cleanVotes };
-  });
-
-  res.json({ success: true, poll: post.poll });
-});
-
-// 4c. Like / Unlike Comment
-app.post('/api/bemtevi/comments/:id/like', requireAuth, (req: Request, res: Response) => {
-  const authUser = (req as AuthenticatedRequest).authUser!;
-  const { id } = req.params;
-  const comment = BEMTEVI_STORE.comments.find((c) => c.id === id);
-  if (!comment) {
-    res.status(404).json({ error: 'Comentário não encontrado.' });
-    return;
-  }
-  const isLiked = comment.likedBy.includes(authUser.uid);
-  comment.likedBy = isLiked
-    ? comment.likedBy.filter((u) => u !== authUser.uid)
-    : [...comment.likedBy, authUser.uid];
-  comment.likesCount = comment.likedBy.length;
-  res.json({ success: true, likesCount: comment.likesCount, likedBy: comment.likedBy });
 });
 
 // 5. Communities
