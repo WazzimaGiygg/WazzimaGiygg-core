@@ -19,6 +19,8 @@
   Construtor e gerador de wikis personalizadas dentro do ecossistema.
 - **Jornal WazzimaGiygg** (`https://jornal.wazzimagiygg.com/`) — Repositório: `https://github.com/WazzimaGiygg/Jornal-WazzimaGiygg`
   Jornalismo independente, ensaios, apurações e direitos digitais.
+- **Portal Científico WazzimaGiygg (Acadêmico)** (`https://cientifico.wazzimagiygg.com/`) — Repositório: `https://github.com/WazzimaGiygg`
+  Biblioteca científica aberta e portal acadêmico para artigos, revisões bibliográficas, monografias, dissertações e teses.
 - **Bemtevi Rede Social** (`https://bemtevi.wazzimagiygg.com/`)
   Rede social e microblogging colaborativo integrado ao portal.
 - **Central de Suporte & DPO** (`https://support.wazzimagiygg.com/`)

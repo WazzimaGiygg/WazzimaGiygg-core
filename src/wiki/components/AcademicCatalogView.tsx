@@ -546,6 +546,18 @@ export const AcademicCatalogView: React.FC<AcademicCatalogViewProps> = ({
             <span>{isSyncing ? 'Sincronizando...' : 'Sincronizar com Firebase'}</span>
           </button>
 
+          <a
+            href="https://cientifico.wazzimagiygg.com/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold rounded-lg border border-indigo-300 dark:border-indigo-700 bg-indigo-50 dark:bg-indigo-950/40 text-indigo-800 dark:text-indigo-200 hover:bg-indigo-100 dark:hover:bg-indigo-900/50 transition-colors"
+            title="Acessar o Portal Científico WazzimaGiygg (cientifico.wazzimagiygg.com)"
+          >
+            <Globe className="w-3.5 h-3.5" />
+            <span>cientifico.wazzimagiygg.com</span>
+            <ExternalLink className="w-3 h-3 opacity-75" />
+          </a>
+
           <button
             onClick={handleOpenNewSubmission}
             className="flex items-center gap-2 px-4 py-2 text-xs font-semibold rounded-lg bg-blue-700 hover:bg-blue-800 text-white shadow-xs transition-colors"

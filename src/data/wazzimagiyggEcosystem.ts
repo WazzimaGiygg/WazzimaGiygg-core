@@ -20,7 +20,7 @@ export interface EcosystemItem {
   repoNome?: string;
   redeTipo?: 'GitHub' | 'YouTube' | 'Steam' | 'DeviantArt' | 'VK Video';
   handle?: string;
-  internalTabTarget?: 'wikiworldweb' | 'notmediawiki' | 'dossie' | 'bemtevi' | 'tickets' | 'jogos';
+  internalTabTarget?: 'wikiworldweb' | 'notmediawiki' | 'academico' | 'dossie' | 'bemtevi' | 'tickets' | 'jogos';
   destaque?: boolean;
 }
 
@@ -132,6 +132,20 @@ export const WAZZIMAGIYGG_ECOSYSTEM_ITEMS: EcosystemItem[] = [
     repoNome: 'WazzimaGiygg/Jornal-WazzimaGiygg',
     internalTabTarget: 'wikiworldweb',
   },
+  {
+    id: 'prod-cientifico',
+    categoria: 'produtos',
+    nome: 'Portal Científico WazzimaGiygg (Acadêmico)',
+    badge: 'Produto • Portal Científico & Acadêmico',
+    descricao:
+      'Portal científico e repositório acadêmico de acesso aberto do ecossistema WazzimaGiygg, voltado à publicação e pesquisa de artigos científicos, revisões bibliográficas, monografias, dissertações e teses, com ferramentas automatizadas de citação.',
+    siteUrl: 'https://cientifico.wazzimagiygg.com',
+    siteDominio: 'cientifico.wazzimagiygg.com',
+    repoUrl: 'https://github.com/WazzimaGiygg',
+    repoNome: 'github.com/WazzimaGiygg',
+    internalTabTarget: 'academico',
+    destaque: true,
+  },
 
   // =========================================================================
   // 2. SITES PERTENCENTES AO ECOSSISTEMA WAZZIMAGIYGG
@@ -226,6 +240,20 @@ export const WAZZIMAGIYGG_ECOSYSTEM_ITEMS: EcosystemItem[] = [
     siteDominio: 'jornal.wazzimagiygg.com',
     repoUrl: 'https://github.com/WazzimaGiygg/Jornal-WazzimaGiygg',
     repoNome: 'WazzimaGiygg/Jornal-WazzimaGiygg',
+  },
+  {
+    id: 'site-cientifico',
+    categoria: 'sites_proprios',
+    nome: 'cientifico.wazzimagiygg.com',
+    badge: 'Subdomínio Portal Científico',
+    descricao:
+      'Portal científico oficial (Acadêmico WazzimaGiygg): biblioteca aberta de artigos científicos, monografias, dissertações, teses e preprints.',
+    siteUrl: 'https://cientifico.wazzimagiygg.com',
+    siteDominio: 'cientifico.wazzimagiygg.com',
+    repoUrl: 'https://github.com/WazzimaGiygg',
+    repoNome: 'github.com/WazzimaGiygg',
+    internalTabTarget: 'academico',
+    destaque: true,
   },
   {
     id: 'site-bemtevi',

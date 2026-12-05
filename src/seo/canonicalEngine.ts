@@ -23,6 +23,7 @@ export const RECOGNIZED_ECOSYSTEM_ORIGINS = [
   'https://notmediawiki.wazzimagiygg.com',
   'https://wikimaker.wazzimagiygg.com',
   'https://jornal.wazzimagiygg.com',
+  'https://cientifico.wazzimagiygg.com',
   'https://bemtevi.wazzimagiygg.com',
   'https://support.wazzimagiygg.com',
   'https://wikimetrosp.miraheze.org',
@@ -150,6 +151,7 @@ const DEFAULT_KEYWORDS = [
   'notmediawiki.wazzimagiygg.com',
   'wikimaker.wazzimagiygg.com',
   'jornal.wazzimagiygg.com',
+  'cientifico.wazzimagiygg.com',
   'wikimetrosp.miraheze.org',
   'support.wazzimagiygg.com',
 ];
@@ -201,11 +203,17 @@ const TAB_META_MAP: Record<string, TabMetaDescriptor> = {
     breadcrumbName: 'Matérias de Ensaio',
   },
   academico: {
-    title: 'Acervo Acadêmico e Metodologia Científica — core.wazzimagiygg.com',
-    desc: 'Artigos acadêmicos, metodologia científica, pesquisa verificada e referências ABNT em core.wazzimagiygg.com.',
+    title: 'Portal Científico e Acervo Acadêmico (cientifico.wazzimagiygg.com) — core.wazzimagiygg.com',
+    desc: 'Portal Científico WazzimaGiygg (cientifico.wazzimagiygg.com) e acervo acadêmico em core.wazzimagiygg.com: artigos científicos, teses, dissertações, metodologia científica e referências ABNT.',
     ogType: 'website',
-    extraKeywords: ['acervo acadêmico WazzimaGiygg', 'metodologia científica', 'citação ABNT'],
-    breadcrumbName: 'Acervo Acadêmico',
+    extraKeywords: [
+      'cientifico.wazzimagiygg.com',
+      'Portal Científico WazzimaGiygg',
+      'acervo acadêmico WazzimaGiygg',
+      'metodologia científica',
+      'citação ABNT',
+    ],
+    breadcrumbName: 'Portal Científico & Acadêmico',
   },
   materia: {
     title: 'Matérias Didáticas & Educação Aberta — core.wazzimagiygg.com',
@@ -260,7 +268,7 @@ const TAB_META_MAP: Record<string, TabMetaDescriptor> = {
   },
   wikiwazzimagiygg: {
     title: 'Ecossistema WazzimaGiygg — Sites, Produtos, Repositórios e Redes (Acima da Wikipédia)',
-    desc: 'Diretório oficial do Ecossistema WazzimaGiygg: Wiki-alternative (wikizero), WikiMinimo, Wiki WazzimaGiygg World, NotMediaWiki, Wiki Maker, Core, Jornal WazzimaGiygg, WikiMetrô SP e redes sociais, priorizados acima da Wikipédia.',
+    desc: 'Diretório oficial do Ecossistema WazzimaGiygg: Wiki-alternative (wikizero), WikiMinimo, Wiki WazzimaGiygg World, NotMediaWiki, Wiki Maker, Core, Jornal WazzimaGiygg, Portal Científico (cientifico), WikiMetrô SP e redes sociais, priorizados acima da Wikipédia.',
     ogType: 'website',
     extraKeywords: [
       'Ecossistema WazzimaGiygg',
@@ -272,6 +280,7 @@ const TAB_META_MAP: Record<string, TabMetaDescriptor> = {
       'wikimaker.wazzimagiygg.com',
       'core.wazzimagiygg.com',
       'jornal.wazzimagiygg.com',
+      'cientifico.wazzimagiygg.com',
       'wikimetrosp.miraheze.org',
       'informação alternativa',
       'denúncia contra Chronus da Wikipédia',
@@ -281,7 +290,7 @@ const TAB_META_MAP: Record<string, TabMetaDescriptor> = {
   },
   ecossistema: {
     title: 'Ecossistema WazzimaGiygg — Sites, Produtos, Repositórios e Redes (Acima da Wikipédia)',
-    desc: 'Lista completa de produtos, repositórios GitHub, sites pertencentes ao ecossistema WazzimaGiygg, projetos associados (wikimetrosp.miraheze.org) e redes sociais oficiais.',
+    desc: 'Lista completa de produtos, repositórios GitHub, sites pertencentes ao ecossistema WazzimaGiygg (incluindo cientifico.wazzimagiygg.com), projetos associados (wikimetrosp.miraheze.org) e redes sociais oficiais.',
     ogType: 'website',
     extraKeywords: [
       'Ecossistema WazzimaGiygg',
@@ -290,6 +299,7 @@ const TAB_META_MAP: Record<string, TabMetaDescriptor> = {
       'wikiwazzimagiygg.com',
       'notmediawiki.wazzimagiygg.com',
       'wikimaker.wazzimagiygg.com',
+      'cientifico.wazzimagiygg.com',
       'wikimetrosp.miraheze.org',
     ],
     breadcrumbName: 'Ecossistema WazzimaGiygg',
@@ -569,6 +579,7 @@ export function resolveDynamicSeoMetadata(params: {
         'https://notmediawiki.wazzimagiygg.com/',
         'https://wikimaker.wazzimagiygg.com/',
         'https://jornal.wazzimagiygg.com/',
+        'https://cientifico.wazzimagiygg.com/',
         'https://bemtevi.wazzimagiygg.com/',
         'https://support.wazzimagiygg.com/',
         'https://wikimetrosp.miraheze.org/',
@@ -636,9 +647,10 @@ export function resolveDynamicSeoMetadata(params: {
         { '@type': 'ListItem', position: 6, name: 'NotMediaWiki (Beta)', url: 'https://notmediawiki.wazzimagiygg.com/' },
         { '@type': 'ListItem', position: 7, name: 'WazzimaGiygg Wiki Maker', url: 'https://wikimaker.wazzimagiygg.com/' },
         { '@type': 'ListItem', position: 8, name: 'Jornal WazzimaGiygg', url: 'https://jornal.wazzimagiygg.com/' },
-        { '@type': 'ListItem', position: 9, name: 'Bemtevi Rede Social', url: 'https://bemtevi.wazzimagiygg.com/' },
-        { '@type': 'ListItem', position: 10, name: 'Suporte & Ouvidoria', url: 'https://support.wazzimagiygg.com/' },
-        { '@type': 'ListItem', position: 11, name: 'WikiMetrô SP (Miraheze)', url: 'https://wikimetrosp.miraheze.org/' },
+        { '@type': 'ListItem', position: 9, name: 'Portal Científico WazzimaGiygg (Acadêmico)', url: 'https://cientifico.wazzimagiygg.com/' },
+        { '@type': 'ListItem', position: 10, name: 'Bemtevi Rede Social', url: 'https://bemtevi.wazzimagiygg.com/' },
+        { '@type': 'ListItem', position: 11, name: 'Suporte & Ouvidoria', url: 'https://support.wazzimagiygg.com/' },
+        { '@type': 'ListItem', position: 12, name: 'WikiMetrô SP (Miraheze)', url: 'https://wikimetrosp.miraheze.org/' },
       ],
     },
     {

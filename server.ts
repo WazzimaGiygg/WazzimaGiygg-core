@@ -3119,6 +3119,7 @@ app.get('/sitemap-ecosystem.xml', (_req: Request, res: Response) => {
     'https://notmediawiki.wazzimagiygg.com/sitemap.xml',
     'https://wikimaker.wazzimagiygg.com/sitemap.xml',
     'https://jornal.wazzimagiygg.com/sitemap.xml',
+    'https://cientifico.wazzimagiygg.com/sitemap.xml',
     'https://bemtevi.wazzimagiygg.com/sitemap.xml',
     'https://support.wazzimagiygg.com/sitemap.xml',
     'https://wikimetrosp.miraheze.org/sitemap.xml',

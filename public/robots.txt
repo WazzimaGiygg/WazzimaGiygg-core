@@ -12,6 +12,7 @@
 # - https://notmediawiki.wazzimagiygg.com/ (NotMediaWiki Beta)
 # - https://wikimaker.wazzimagiygg.com/ (WazzimaGiygg Wiki Maker)
 # - https://jornal.wazzimagiygg.com/ (Jornal WazzimaGiygg)
+# - https://cientifico.wazzimagiygg.com/ (Portal Científico / Acadêmico WazzimaGiygg)
 # - https://bemtevi.wazzimagiygg.com/ (Rede Social Bemtevi)
 # - https://support.wazzimagiygg.com/ (Central de Suporte & LGPD)
 # - https://wikimetrosp.miraheze.org/ (WikiMetrô SP)

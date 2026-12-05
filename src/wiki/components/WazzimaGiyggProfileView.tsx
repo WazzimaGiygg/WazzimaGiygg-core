@@ -267,6 +267,8 @@ export const WazzimaGiyggProfileView: React.FC<WazzimaGiyggProfileViewProps> = (
             onNavigateTab={(tab) => {
               if (tab === 'notmediawiki' || tab === 'wikiworldweb') {
                 onNavigate('hub');
+              } else if (tab === 'academico') {
+                onNavigate('academic');
               } else if (tab === 'tickets') {
                 onNavigate('contact-admin');
               }

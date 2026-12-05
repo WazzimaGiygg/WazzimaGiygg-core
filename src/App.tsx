@@ -2185,21 +2185,37 @@ export default function App() {
                 </p>
               </div>
 
-              <button
-                onClick={() => {
-                  setIsLoading(true);
-                  loadCollectionContent(currentTab).then((res) => {
-                    setArticles((prev) => ({ ...prev, [currentTab]: res }));
-                    setIsLoading(false);
-                    showToast("Acervo atualizado.");
-                  });
-                }}
-                className="flex items-center gap-1.5 text-xs font-mono font-bold bg-[#EBEAE8] dark:bg-[#242320] text-[#141414] dark:text-stone-100 hover:bg-stone-300 dark:hover:bg-[#32302B] px-3 py-1.5 border border-[#141414] dark:border-[#3E3D38] transition-colors cursor-pointer"
-                title="Sincronizar com banco de dados"
-              >
-                <RefreshCw className={`w-3.5 h-3.5 ${isLoading ? "animate-spin" : ""}`} />
-                <span>Atualizar</span>
-              </button>
+              <div className="flex flex-wrap items-center gap-2">
+                {currentTab === "academico" && (
+                  <a
+                    href="https://cientifico.wazzimagiygg.com/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-center gap-1.5 text-xs font-mono font-bold bg-[#141414] dark:bg-amber-500 text-amber-300 dark:text-stone-950 hover:bg-stone-800 dark:hover:bg-amber-400 px-3 py-1.5 border border-[#141414] dark:border-amber-600 transition-colors"
+                    title="Abrir Portal Científico oficial do Ecossistema WazzimaGiygg"
+                  >
+                    <Globe className="w-3.5 h-3.5" />
+                    <span>cientifico.wazzimagiygg.com</span>
+                    <ExternalLink className="w-3 h-3" />
+                  </a>
+                )}
+
+                <button
+                  onClick={() => {
+                    setIsLoading(true);
+                    loadCollectionContent(currentTab).then((res) => {
+                      setArticles((prev) => ({ ...prev, [currentTab]: res }));
+                      setIsLoading(false);
+                      showToast("Acervo atualizado.");
+                    });
+                  }}
+                  className="flex items-center gap-1.5 text-xs font-mono font-bold bg-[#EBEAE8] dark:bg-[#242320] text-[#141414] dark:text-stone-100 hover:bg-stone-300 dark:hover:bg-[#32302B] px-3 py-1.5 border border-[#141414] dark:border-[#3E3D38] transition-colors cursor-pointer"
+                  title="Sincronizar com banco de dados"
+                >
+                  <RefreshCw className={`w-3.5 h-3.5 ${isLoading ? "animate-spin" : ""}`} />
+                  <span>Atualizar</span>
+                </button>
+              </div>
             </div>
 
             {/* Google Search Grounding Result Panel (gemini-4-hydrogen) */}

@@ -13,6 +13,7 @@ Wiki WazzimaGiygg World: https://wikiwazzimagiygg.com/ (https://github.com/Wazzi
 NotMediaWiki Beta: https://notmediawiki.wazzimagiygg.com/ (https://github.com/WazzimaGiygg/NotMediaWiki-Beta-)
 WazzimaGiygg Wiki Maker: https://wikimaker.wazzimagiygg.com/ (https://github.com/WazzimaGiygg/WazzimaGiygg-Wiki-Maker)
 Jornal WazzimaGiygg: https://jornal.wazzimagiygg.com/ (https://github.com/WazzimaGiygg/Jornal-WazzimaGiygg)
+Portal Cientifico WazzimaGiygg: https://cientifico.wazzimagiygg.com/ (https://github.com/WazzimaGiygg)
 Bemtevi: https://bemtevi.wazzimagiygg.com/
 WikiMetro SP: https://wikimetrosp.miraheze.org/
 

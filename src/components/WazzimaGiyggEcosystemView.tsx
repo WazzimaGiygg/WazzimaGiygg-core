@@ -16,6 +16,7 @@ import {
   ExternalLink,
   Gamepad2,
   Globe,
+  GraduationCap,
   Image as ImageIcon,
   Layers,
   LayoutGrid,
@@ -92,9 +93,15 @@ const CATEGORY_ORDER: EcosystemCategoryId[] = [
 
 function renderItemIcon(item: EcosystemItem) {
   if (item.categoria === 'produtos') {
+    if (item.internalTabTarget === 'academico') {
+      return <GraduationCap className="w-4 h-4 text-amber-700 dark:text-amber-300 shrink-0" />;
+    }
     return <Layers className="w-4 h-4 text-amber-700 dark:text-amber-300 shrink-0" />;
   }
   if (item.categoria === 'sites_proprios') {
+    if (item.internalTabTarget === 'academico') {
+      return <GraduationCap className="w-4 h-4 text-blue-700 dark:text-blue-300 shrink-0" />;
+    }
     return <Globe className="w-4 h-4 text-blue-700 dark:text-blue-300 shrink-0" />;
   }
   if (item.categoria === 'outros_sites') {
