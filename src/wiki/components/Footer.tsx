@@ -534,12 +534,24 @@ export const Footer: React.FC<FooterProps> = ({
         </div>
 
         {/* Frase Principal da Wiki (Lema Oficial) */}
-        <div className="py-2.5 px-4 rounded-lg bg-blue-50/80 dark:bg-slate-900/90 border border-blue-200/80 dark:border-slate-800 text-center shadow-2xs">
+        <div className="py-2.5 px-4 rounded-lg bg-blue-50/80 dark:bg-slate-900/90 border border-blue-200/80 dark:border-slate-800 text-center shadow-2xs space-y-1">
           <p className="font-serif italic text-xs sm:text-sm font-bold text-blue-950 dark:text-blue-200">
             «Όχι, ο Χρόνος δεν είναι ο άρχοντας της γνώσης!»
           </p>
-          <p className="text-[10px] sm:text-[11px] text-slate-600 dark:text-slate-400 font-sans mt-0.5">
+          <p className="text-[10px] sm:text-[11px] text-slate-600 dark:text-slate-400 font-sans">
             <strong className="text-blue-700 dark:text-blue-400">Frase Principal da Wiki</strong> • "Não, o Tempo não é o senhor do conhecimento!"
+          </p>
+          <p className="text-[11px] sm:text-xs font-sans font-semibold text-slate-800 dark:text-amber-300 pt-1">
+            Este Wiki-site é um projeto do ecossitema WazzimaGiygg,{' '}
+            <a
+              href={formatExternalUrl("https://wazzimagiygg.com")}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-blue-700 dark:text-amber-200 underline hover:opacity-80"
+            >
+              wazzimagiygg.com
+            </a>
+            . Don&apos;t play fool, Chronus!
           </p>
         </div>
 

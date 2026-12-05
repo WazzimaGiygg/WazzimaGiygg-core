@@ -3460,6 +3460,17 @@ export default function App() {
             <p className="text-[10px] text-stone-500 uppercase tracking-widest mt-1">
               Plataforma Digital de Conhecimento Livre & Defesa de Direitos Civis
             </p>
+            <p className="text-xs text-amber-300/95 font-sans font-semibold mt-3 max-w-2xl mx-auto">
+              Este Wiki-site é um projeto do ecossitema WazzimaGiygg,{" "}
+              <a
+                href="https://wazzimagiygg.com"
+                onClick={(e) => handleExternalLinkClick("https://wazzimagiygg.com", e)}
+                className="underline hover:text-amber-200 cursor-pointer"
+              >
+                wazzimagiygg.com
+              </a>
+              . Don&apos;t play fool, Chronus!
+            </p>
           </div>
 
           {/* Quick Links */}
