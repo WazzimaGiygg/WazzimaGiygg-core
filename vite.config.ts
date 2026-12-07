@@ -16,7 +16,6 @@ export default defineConfig(() => {
           'favicon.png',
           'favicom.png',
           'apple-touch-icon.png',
-          'icon.svg',
           'logo.png',
         ],
         manifest: {
@@ -52,12 +51,6 @@ export default defineConfig(() => {
               sizes: '512x512',
               type: 'image/png',
               purpose: 'maskable',
-            },
-            {
-              src: '/icon.svg',
-              sizes: 'any',
-              type: 'image/svg+xml',
-              purpose: 'any',
             },
           ],
           shortcuts: [
