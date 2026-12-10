@@ -11,7 +11,7 @@
   Enciclopédia livre alternativa sem anúncios e suíte modular de wikitexto.
 - **WikiMinimo** (`https://wikiminimo.wazzimagiygg.com/`) — Repositório: `https://github.com/WazzimaGiygg/WikiMinimo`
   Edição minimalista e ultrarrápida para leitura e consulta wiki.
-- **Wiki WazzimaGiygg World** (`https://wikiwazzimagiygg.com/`) — Repositório: `https://github.com/WazzimaGiygg/Wiki-WazzimaGiygg-World`
+- **Wiki WazzimaGiygg World** (`https://wiki.wazzimagiygg.com/`) — Repositório: `https://github.com/WazzimaGiygg/Wiki-WazzimaGiygg-World`
   Portal enciclopédico global do universo WazzimaGiygg.
 - **NotMediaWiki (Beta)** (`https://notmediawiki.wazzimagiygg.com/`) — Repositório: `https://github.com/WazzimaGiygg/NotMediaWiki-Beta-`
   Motor enciclopédico independente com parser AST/Parsoid e governança ArbCom transparente.

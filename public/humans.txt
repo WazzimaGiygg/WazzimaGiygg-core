@@ -9,7 +9,7 @@ Core: https://core.wazzimagiygg.com/ (https://github.com/WazzimaGiygg/WazzimaGiy
 Main Portal: https://wazzimagiygg.com/ (https://github.com/WazzimaGiygg/wazzimagiygg)
 Wiki-alternative / WikiZero: https://wikizero.wazzimagiygg.com/ (https://github.com/WazzimaGiygg/Wiki-alternative)
 WikiMinimo: https://wikiminimo.wazzimagiygg.com/ (https://github.com/WazzimaGiygg/WikiMinimo)
-Wiki WazzimaGiygg World: https://wikiwazzimagiygg.com/ (https://github.com/WazzimaGiygg/Wiki-WazzimaGiygg-World)
+Wiki WazzimaGiygg World: https://wiki.wazzimagiygg.com/ (https://github.com/WazzimaGiygg/Wiki-WazzimaGiygg-World)
 NotMediaWiki Beta: https://notmediawiki.wazzimagiygg.com/ (https://github.com/WazzimaGiygg/NotMediaWiki-Beta-)
 WazzimaGiygg Wiki Maker: https://wikimaker.wazzimagiygg.com/ (https://github.com/WazzimaGiygg/WazzimaGiygg-Wiki-Maker)
 Jornal WazzimaGiygg: https://jornal.wazzimagiygg.com/ (https://github.com/WazzimaGiygg/Jornal-WazzimaGiygg)

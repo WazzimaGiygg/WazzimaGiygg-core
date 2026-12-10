@@ -8,7 +8,7 @@
 # - https://wazzimagiygg.com/ (Portal Matriz WazzimaGiygg)
 # - https://wikizero.wazzimagiygg.com/ (Wiki-alternative / WikiZero)
 # - https://wikiminimo.wazzimagiygg.com/ (WikiMinimo)
-# - https://wikiwazzimagiygg.com/ (Wiki WazzimaGiygg World)
+# - https://wiki.wazzimagiygg.com/ (Wiki WazzimaGiygg World)
 # - https://notmediawiki.wazzimagiygg.com/ (NotMediaWiki Beta)
 # - https://wikimaker.wazzimagiygg.com/ (WazzimaGiygg Wiki Maker)
 # - https://jornal.wazzimagiygg.com/ (Jornal WazzimaGiygg)

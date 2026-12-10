@@ -3115,7 +3115,7 @@ app.get('/sitemap-ecosystem.xml', (_req: Request, res: Response) => {
     'https://wazzimagiygg.com/sitemap.xml',
     'https://wikizero.wazzimagiygg.com/sitemap.xml',
     'https://wikiminimo.wazzimagiygg.com/sitemap.xml',
-    'https://wikiwazzimagiygg.com/sitemap.xml',
+    'https://wiki.wazzimagiygg.com/sitemap.xml',
     'https://notmediawiki.wazzimagiygg.com/sitemap.xml',
     'https://wikimaker.wazzimagiygg.com/sitemap.xml',
     'https://jornal.wazzimagiygg.com/sitemap.xml',
